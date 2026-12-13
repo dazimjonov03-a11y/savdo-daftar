@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1B16">
+<title>Savdo Daftar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#F6F3EC;--card:#fff;--ink:#1E1B16;--mute:#6B6458;--line:#E9E4D8;--y:#C27A2C;--yd:#8A4B0F;--yl:#FBEFE0;--z:#2F7A50;--zd:#24613F;--zl:#E5F2EA;--red:#A23A1E}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header.top{padding:20px 18px 10px}
+header.top .sub{font-size:13px;color:var(--mute)}
+header.top h1{margin:2px 0 0;font-size:24px;font-weight:800}
+main{flex:1;padding:6px 18px 96px;display:flex;flex-direction:column;gap:12px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:560px;width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+nav.tabs button{background:none;border:0;height:62px;font-size:12px;font-weight:700;color:var(--mute)}
+nav.tabs button.on{color:var(--ink)}
+.seg{display:flex;gap:4px;padding:4px;background:var(--line);border-radius:12px}
+.seg button{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:13px}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button.on.y{background:var(--y)}.seg button.on.z{background:var(--z)}
+.card{background:var(--card);border-radius:16px;padding:14px 16px}
+.card.y{border-top:4px solid var(--y)}.card.z{border-top:4px solid var(--z)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.list{background:var(--card);border-radius:16px;overflow:hidden}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EFEAE0;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.item:last-child{border-bottom:0}
+.t{font-weight:700;font-size:15px}.s{font-size:12px;color:var(--mute)}
+.ty{color:var(--yd)}.tz{color:var(--zd)}
+.num{font-weight:800;white-space:nowrap}
+.btn{height:48px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-weight:700;padding:0 16px}
+.btn.y{background:var(--y)}.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn.danger{background:transparent;border:2px solid var(--red);color:var(--red)}
+.btn.block{width:100%}
+.lbl{font-size:13px;font-weight:700;margin:2px 0 4px;display:block}
+.inp{width:100%;height:46px;border:1.5px solid #D9D2C3;border-radius:10px;background:#fff;padding:0 12px;font-size:15px}
+textarea.inp{height:70px;padding:10px 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 14px;border-radius:10px;border:2px solid #D9D2C3;background:#fff;font-weight:700}
+.chip.on.y{border-color:var(--y);background:var(--yl);color:var(--yd)}
+.chip.on.z{border-color:var(--z);background:var(--zl);color:var(--zd)}
+.chip.on{border-color:var(--ink)}
+.h2{font-size:14px;font-weight:800;margin:6px 0 0}
+.empty{padding:22px 16px;text-align:center;color:var(--mute);font-size:14px}
+.sheet{position:fixed;inset:0;background:rgba(30,27,22,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet .box{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
+.badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.badge.y{background:var(--yl);color:var(--yd)}.badge.z{background:var(--zl);color:var(--zd)}.badge.off{background:#EEE;color:#777}
+.search{position:relative}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{width:100%;max-width:380px;background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+#gate h1{margin:0;font-size:26px;font-weight:800}
+#gate .msg{font-size:14px;color:var(--mute);min-height:20px}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form class="box" id="gateForm" autocomplete="on">
+    <h1>Savdo Daftar</h1>
+    <div class="msg" id="gateMsg">Yuklanmoqda…</div>
+    <label class="lbl" for="g-login">Login</label>
+    <input class="inp" id="g-login" autocomplete="username" autocapitalize="none" required>
+    <label class="lbl" for="g-pin">PIN-kod yoki parol</label>
+    <input class="inp" id="g-pin" type="password" autocomplete="current-password" required>
+    <button class="btn block" id="g-btn" type="submit">Kirish</button>
+  </form>
+</div>
+<div class="wrap" id="app" hidden></div>
+<div id="layer"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

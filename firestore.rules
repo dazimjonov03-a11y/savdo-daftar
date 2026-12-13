@@ -1,0 +1,41 @@
+rules_version = '2';
+// Savdo Daftar — xavfsizlik qoidalari (1-qism: foydalanuvchilar, do'konlar, mahsulotlar).
+// ADMIN_UID: dastur egasi (ADF) — Firebase Authentication'dagi o'z hisobining UID'i bilan almashtiriladi.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function admin() { return signed() && request.auth.uid in ['ADMIN_UID']; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function staff() {
+      return signed() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && me().get('off', false) != true;
+    }
+    function has(p) { return staff() && (('all' in me().perms) || (p in me().perms)); }
+
+    // Hamma narsa sukut bo'yicha yopiq; admin hammasiga kira oladi.
+    match /{document=**} { allow read, write: if admin(); }
+
+    // Har bir xodim faqat o'z ruxsat yozuvini o'qiydi; o'zgartirish faqat to'liq huquqli rahbarda.
+    match /users/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow read, write: if has('all');
+    }
+
+    match /shops/{id} {
+      allow read: if staff();
+      allow create, update: if has('dokon')
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.by == request.auth.uid;
+      allow delete: if has('all');
+    }
+
+    match /products/{id} {
+      allow read: if staff();
+      allow create, update: if has('mahsulot')
+        && request.resource.data.sec in ['y', 'z']
+        && request.resource.data.price is number && request.resource.data.price > 0
+        && request.resource.data.by == request.auth.uid;
+      allow delete: if has('all');
+    }
+  }
+}
